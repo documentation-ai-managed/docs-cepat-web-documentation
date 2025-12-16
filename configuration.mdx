@@ -1,0 +1,149 @@
+---
+title: Configuring Your Documentation Space
+description: Learn how to customize and optimize your Cepat Web documentation to fit your project's needs.
+---
+
+## Overview
+
+Customize your Cepat Web documentation space to match your project's branding and workflow. Adjust themes, manage user access, integrate tools, and set up backups through the intuitive dashboard. Start with these key areas to tailor the space effectively.
+
+<Callout kind="tip">
+  Begin with theme configuration for immediate visual impact, then secure access before adding integrations.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Theme & Branding" icon="palette" href="#theme-and-branding-options">
+    Set colors, logos, and fonts to align with your brand.
+  </Card>
+  <Card title="User Permissions" icon="shield" href="#user-permissions-and-access-control">
+    Control who can edit, view, or publish content.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integration-with-external-tools">
+    Connect GitHub, Slack, and analytics providers.
+  </Card>
+</Columns>
+
+## Theme and Branding Options
+
+Apply your brand identity using the theme editor. Set primary colors like `#3B82F6` for Cepat Web's default blue, upload logos, and choose fonts.
+
+<Steps>
+  <Step title="Access Theme Settings" icon="settings">
+    Navigate to **Space Settings** > **Theme**.
+  </Step>
+  <Step title="Update Colors" icon="palette">
+    Enter your hex code in **Primary Color**, e.g., `#3B82F6`.
+  </Step>
+  <Step title="Upload Assets" icon="upload">
+    Add logo and favicon via the **Assets** section.
+  </Step>
+  <Step title="Preview and Save" icon="eye">
+    Preview changes and click **Save Theme**.
+  </Step>
+</Steps>
+
+```json
+{
+  "primaryColor": "#3B82F6",
+  "logoUrl": "https://your-domain.com/logo.png",
+  "fontFamily": "Inter, sans-serif"
+}
+```
+
+## User Permissions and Access Control
+
+Define roles to manage access. Admins handle everything, editors publish content, and viewers read only.
+
+<Tabs>
+  <Tab title="Via Dashboard" icon="monitor">
+    Go to **Members** > **Add Member**.
+
+    | Role       | View | Edit | Publish | Admin |
+    |------------|------|------|---------|-------|
+    | Viewer     | ✅   | ❌   | ❌      | ❌    |
+    | Editor     | ✅   | ✅   | ❌      | ❌    |
+    | Publisher  | ✅   | ✅   | ✅      | ❌    |
+    | Admin      | ✅   | ✅   | ✅      | ✅    |
+  </Tab>
+  <Tab title="Via API" icon="api">
+    Use the permissions endpoint.
+
+    <CodeGroup tabs="cURL,JavaScript">
+      ```bash
+      curl -X POST https://api.cepatweb.com/v1/spaces/{spaceId}/members \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -d '{"userId": "user123", "role": "editor"}'
+      ```
+
+      ```javascript
+      const response = await fetch(`https://api.cepatweb.com/v1/spaces/${spaceId}/members`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${YOUR_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          userId: 'user123',
+          role: 'editor'
+        })
+      });
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="alert">
+  Review permissions regularly to prevent unauthorized changes.
+</Callout>
+
+## Integration with External Tools
+
+Connect your documentation to GitHub for version control, Slack for notifications, or Google Analytics for insights.
+
+<ParamField path="spaceId" param-type="string" required="true">
+  Your documentation space identifier.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token for authentication.
+</ParamField>
+
+### GitHub Sync Example
+
+```yaml
+integrations:
+  github:
+    repo: "your-org/docs-site"
+    branch: "main"
+    webhook: "https://api.cepatweb.com/webhooks/github"
+```
+
+## Backup and Export Settings
+
+Enable automatic backups and export options for data safety.
+
+<ExpandableGroup>
+  <Expandable title="Automated Backups" default-open="true">
+    Schedule daily backups to S3 or Google Drive.
+
+    1. Go to **Settings** > **Backups**.
+    2. Select provider and interval.
+    3. Test restore to verify.
+  </Expandable>
+  <Expandable title="Export Formats">
+    Export as Markdown, PDF, or HTML zip.
+
+    <Image
+      src="https://example.com/export-options.png"
+      alt="Export format selection screen"
+      width="800"
+      height="400"
+    />
+  </Expandable>
+</ExpandableGroup>
+
+```bash
+cepatweb export --format=md --output=./docs-backup
+```
+
+Your space now reflects custom branding, secure access, seamless integrations, and robust backups. Monitor usage in the dashboard for ongoing optimization.

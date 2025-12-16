@@ -1,0 +1,140 @@
+---
+title: Troubleshooting Common Issues
+description: Guidance on resolving frequent problems encountered while using Cepat Web.
+---
+
+## Common Issues Overview
+
+Cepat Web provides robust tools for building fast web applications, but you may encounter occasional issues. This page covers the most frequent problems: page loading errors, permission denied errors, content sync failures, and when to contact support. Follow the structured steps below to diagnose and fix them quickly.
+
+<Callout kind="tip">
+  Always check your browser console (`F12` or right-click > Inspect) and network tab first for detailed error messages.
+</Callout>
+
+```mermaid
+graph TD
+    A[Identify Error] --> B[Check Console]
+    B --> C{Quick Fix?}
+    C -->|Yes| D[Resolved]
+    C -->|No| E[Follow Steps]
+    E --> F[Still Stuck?]
+    F --> G[Contact Support]
+```
+
+## Error Codes Reference
+
+Use this table to identify issues by code:
+
+| Error Code | Description | Likely Cause |
+|------------|-------------|--------------|
+| `LOAD-001` | Page fails to load | Network or cache issue |
+| `PERM-403` | Permission denied | File access restrictions |
+| `SYNC-500` | Content sync fails | Git or API conflicts |
+| `NET-408` | Timeout during fetch | Slow server response |
+
+## Page Loading Errors
+
+Page loading errors often stem from caching, network issues, or script conflicts. Clear your cache and verify connectivity.
+
+<Steps>
+  <Step title="Clear Browser Cache" icon="trash-2">
+    In Chrome: Press `Ctrl+Shift+Delete`, select "Cached images and files", then clear.
+  </Step>
+  <Step title="Hard Refresh" icon="refresh-cw">
+    Press `Ctrl+F5` (Windows) or `Cmd+Shift+R` (macOS) to bypass cache.
+  </Step>
+  <Step title="Disable Extensions" icon="plug">
+    Open incognito mode and test. Common culprits: ad blockers or VPNs.
+  </Step>
+  <Step title="Check Network" icon="wifi">
+    Run `ping cepatweb.com` in terminal. Ensure `<100ms` latency.
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  If errors persist with `LOAD-001`, verify your `index.html` loads without `404` on assets.
+</Callout>
+
+## Permission Denied Issues
+
+Permission errors (`PERM-403`) occur when Cepat Web cannot access files or directories. This varies by platform.
+
+<Tabs>
+  <Tab title="macOS" icon="apple">
+    <Steps>
+      <Step title="Check Permissions" icon="lock">
+        Run `ls -la` in your project directory. Ensure owner has read/write.
+      </Step>
+      <Step title="Fix with chmod" icon="terminal">
+        ```bash
+        chmod -R 755 /path/to/cepat-web-project
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Windows" icon="monitor">
+    <Steps>
+      <Step title="Run as Admin" icon="shield">
+        Right-click terminal > "Run as administrator".
+      </Step>
+      <Step title="Reset Permissions" icon="settings">
+        Use PowerShell: `icacls "C:\path\to\project" /grant Users:F /T`
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Linux" icon="linux">
+    ```bash
+    sudo chown -R $USER:$USER /path/to/cepat-web-project
+    sudo chmod -R 755 /path/to/cepat-web-project
+    ```
+  </Tab>
+</Tabs>
+
+## Content Sync Problems
+
+Sync issues (`SYNC-500`) happen during Git pushes or API updates. Verify your repository status and API key.
+
+<CodeGroup tabs="Git,API">
+  ```bash
+  # Check status
+  git status
+  git pull origin main
+
+  # Resolve conflicts, then:
+  git add .
+  git commit -m "Fix sync issues"
+  git push origin main
+  ```
+  ```javascript
+  // Verify API config in cepat.config.js
+  const config = {
+    apiKey: 'your-api-key-here',  // Ensure valid
+    repo: 'https://github.com/user/cepat-web-project'
+  };
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Sync Debug" default-open="false">
+  Enable verbose logging:
+  ```bash
+  DEBUG=cepat:* npm run sync
+  ```
+  Look for `ECONNREFUSED` or auth failures. Regenerate your `{API_KEY}` if needed.
+</Expandable>
+
+## Contacting Support
+
+If these steps do not resolve your issue, reach out via official channels.
+
+<Columns cols={2}>
+  <Card title="Discord Community" icon="message-circle" href="https://discord.gg/cepatweb" target="_blank">
+    Join 5k+ developers for real-time help.
+  </Card>
+  <Card title="Email Support" icon="mail" href="mailto:support@cepatweb.com">
+    Detailed tickets for complex issues. Include logs and steps tried.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Provide error codes, OS/browser versions, and console screenshots for faster resolution.
+</Callout>

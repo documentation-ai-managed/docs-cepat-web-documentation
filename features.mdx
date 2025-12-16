@@ -1,0 +1,110 @@
+---
+title: Core Features of Cepat Web
+description: Explore the essential capabilities that make Cepat Web a powerful tool for documentation management.
+---
+
+## Overview
+
+Cepat Web provides robust tools to streamline your documentation workflow. You organize content into intuitive hierarchies, edit with advanced formatting options, discover information quickly through search, and collaborate seamlessly with version control. These features empower you to build comprehensive, maintainable docs.
+
+<Columns cols={2}>
+  <Card title="Page Organization" icon="layout" href="#page-organization">
+    Structure your docs with nested pages and clear navigation.
+  </Card>
+  <Card title="Content Editing" icon="edit-3" href="#content-editing">
+    Format rich content using MDX components and markdown.
+  </Card>
+  <Card title="Search & Discovery" icon="search" href="#search-discovery">
+    Find exactly what you need with powerful search tools.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Work together with version history and real-time edits.
+  </Card>
+</Columns>
+
+## Page Organization and Hierarchy
+
+You create a logical structure for your documentation using nested pages and sidebars. Define hierarchies in your configuration to guide users through complex topics.
+
+```mermaid
+graph TD
+    A[Home] --> B[Getting Started]
+    A --> C[Features]
+    B --> D[Installation]
+    B --> E[Configuration]
+    C --> F[Core Features]
+    C --> G[Advanced]
+```
+
+<Callout kind="tip">
+  Use sidebar configurations to automatically generate navigation from your page structure.
+</Callout>
+
+## Content Editing and Formatting Tools
+
+Edit content directly in the browser with live previews. Cepat Web supports full MDX, including custom components for interactive docs.
+
+<Tabs>
+  <Tab title="Markdown Basics" icon="file-text">
+    Start with standard markdown for headings, lists, and code blocks.
+
+    ```markdown
+    ## Heading
+
+    - List item
+    - Another item
+
+    `Inline code` for variables.
+    ```
+  </Tab>
+  <Tab title="MDX Components" icon="code">
+    Embed interactive elements like tabs and steps.
+
+    <CodeGroup tabs="Callout,Card">
+    ````jsx
+    <Callout kind="info">
+      This is a callout.
+    </Callout>
+    ````
+    ````jsx
+    <Card title="Example" icon="star" href="/">
+      Card content.
+    </Card>
+    ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Search and Discovery Features
+
+You locate specific content instantly with full-text search across all pages. Filters by tags and sections narrow results, while highlighted matches show context.
+
+| Feature | Description |
+|---------|-------------|
+| Full-Text Search | Indexes titles, headings, and body content |
+| Tag Filtering | Search by predefined tags like `feature` or `guide` |
+| Section Navigation | Jump to matching headings directly |
+
+<Expandable title="Advanced Search Tips" default-open="false">
+  Combine keywords with quotes for exact phrases, e.g., `"version control"`. Use `-` to exclude terms.
+</Expandable>
+
+## Collaboration and Version Control
+
+Team up efficiently with built-in Git integration. You review changes, create pull requests, and maintain version history without leaving the platform.
+
+<Steps>
+  <Step title="Create Branch" icon="git-branch">
+    Fork a new branch from the main docs repo.
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Make changes using the visual editor or MDX files.
+  </Step>
+  <Step title="Review & Merge" icon="git-pull-request">
+    Submit a PR for team approval and merge.
+  </Step>
+</Steps>
+
+<Callout kind="success">
+  All edits trigger automatic previews, so you see changes live before merging.
+</Callout>

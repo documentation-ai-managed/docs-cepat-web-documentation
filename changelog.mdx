@@ -1,0 +1,132 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and fixes in Cepat Web Documentation.
+---
+
+## Overview
+
+Stay informed about all changes in Cepat Web Documentation. You receive release notes for new features, improvements to editing tools, bug fixes, and stability enhancements. Review the latest versions below, then explore upgrade instructions and upcoming previews.
+
+<Columns cols={3}>
+  <Card title="Latest Release" icon="zap" href="#v110">
+    v1.1.0 brings enhanced editing tools.
+  </Card>
+  <Card title="Bug Fixes" icon="check-circle" href="#v101">
+    Stability improvements in v1.0.1.
+  </Card>
+  <Card title="Initial Release" icon="rocket" href="#v100">
+    Core functionality launched in v1.0.0.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Subscribe to our RSS feed or GitHub notifications to get updates automatically.
+</Callout>
+
+<Update label="2024-11-01" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time preview for MDX editing with live rendering.
+- Introduced syntax highlighting for 20+ languages in the editor.
+
+## Improvements
+
+- Optimized performance for large documentation sites, reducing load times by 40%.
+- Enhanced collaboration with inline comments and version history.
+
+</Update>
+
+<Update label="2024-10-15" description="v1.0.1" tags={["bugfix", "improvement"]}>
+
+## Bug Fixes
+
+- Fixed parsing errors with nested JSX components in MDX files.
+- Resolved issues with special character escaping in prose content.
+
+## Improvements
+
+- Updated component validation to prevent common syntax mistakes.
+- Improved error messages for frontmatter parsing failures.
+
+</Update>
+
+<Update label="2024-09-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX documentation engine with YAML frontmatter support.
+- Integrated 15+ UI components like Steps, Tabs, and Update.
+
+## Breaking Changes
+
+- Migrated to strict JSX attribute rules (double quotes only).
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to update your Cepat Web Documentation site.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+    Create a full backup of your repository.
+
+    ```bash
+    git clone your-repo.git backup-cepat-web
+    ```
+  </Step>
+  <Step title="Update Package" icon="package">
+    Install the latest version using your package manager.
+  </Step>
+  <Step title="Verify Changes" icon="check-circle">
+    Run the build and check for deprecations.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="npm" icon="package">
+    ```bash
+    npm install cepat-web-docs@latest
+    npm run build
+    ```
+  </Tab>
+  <Tab title="yarn" icon="package">
+    ```bash
+    yarn add cepat-web-docs@latest
+    yarn build
+    ```
+  </Tab>
+  <Tab title="pnpm" icon="package">
+    ```bash
+    pnpm add cepat-web-docs@latest
+    pnpm build
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="Before,After">
+  ```javascript
+  // Before v1.1.0 - Single quotes caused errors
+  <Card title='Old Title' />
+  ```
+  ```javascript
+  // After v1.1.0 - Double quotes required
+  <Card title="New Title" />
+  ```
+</CodeGroup>
+
+## Upcoming Features
+
+<ExpandableGroup>
+  <Expandable title="AI-Powered Editing" default-open="false">
+    Coming in v1.2.0: Auto-generate code examples and suggest components based on your content.
+  </Expandable>
+  <Expandable title="Advanced Search">
+    Full-text search across all documentation pages with syntax highlighting.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Report issues or suggest features on GitHub. Your feedback shapes future releases.
+</Callout>

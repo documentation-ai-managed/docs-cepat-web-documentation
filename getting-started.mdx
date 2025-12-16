@@ -1,0 +1,141 @@
+---
+title: Getting Started with Cepat Web
+description: A step-by-step guide to set up your first documentation space and start creating content quickly.
+---
+
+## Overview
+
+Get up and running with Cepat Web in minutes. This guide walks you through creating an account, setting up a project space, adding your first page, and navigating the editor. Cepat Web provides a powerful platform for organizing technical documentation with MDX support, live previews, and collaborative editing.
+
+<Callout kind="tip">
+  Brand your space with the primary color `#3B82F6` in your settings for a consistent look.
+</Callout>
+
+## Step-by-Step Setup
+
+Follow these steps to create your first documentation space.
+
+<Steps>
+  <Step title="Create Your Account" icon="user-plus">
+    Visit [cepatweb.com](https://cepatweb.com) and click **Sign Up**.
+
+    Fill in your email, name, and password. Verify your email to activate the account.
+
+    <Image
+      src="https://example.com/signup-screenshot.png"
+      alt="Cepat Web signup form"
+      width="800"
+      height="500"
+    />
+  </Step>
+
+  <Step title="Set Up a New Project Space" icon="folder-plus">
+    From the dashboard, select **New Space** and enter a name like `My Project Docs`.
+
+    Choose a slug (e.g., `my-project`) for the URL: `https://cepatweb.com/my-project`.
+
+    Enable features like version control and custom domains if needed.
+  </Step>
+
+  <Step title="Add Your First Page" icon="file-plus">
+    In your new space, click **New Page** and title it `getting-started.mdx`.
+
+    Cepat Web auto-generates frontmatter. Add content using Markdown or MDX components.
+
+    ```mdx
+    ---
+    title: My First Page
+    description: Hello world example.
+    ---
+
+    ## Welcome
+
+    Your content starts here.
+    ```
+  </Step>
+
+  <Step title="Navigate and Edit" icon="edit-3">
+    Use the sidebar for page tree navigation. Switch to **Preview** mode to see live changes.
+
+    Edit in real-time with syntax highlighting and auto-save.
+  </Step>
+</Steps>
+
+## Editing Modes
+
+Choose your preferred editing experience.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="mouse-pointer">
+    Drag-and-drop components like `<Callout>` or `<Steps>`. Ideal for non-technical users.
+
+    <Callout kind="info">
+      Visual mode converts to clean MDX on save.
+    </Callout>
+  </Tab>
+
+  <Tab title="Markdown Editor" icon="code">
+    Write raw MDX with full control.
+
+    <CodeGroup tabs="MDX,Bash">
+      ```mdx
+      <Card title="Feature" icon="star" href="/docs/advanced">
+        Explore more.
+      </Card>
+      ```
+
+      ```bash
+      # Preview locally
+      npx cepatweb preview docs/
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Example MDX Page
+
+Create a feature-rich page like this:
+
+````mdx
+<Columns cols={3}>
+  <Card title="Quick Setup" icon="zap" href="/docs/quickstart">
+    Set up in under 5 minutes.
+  </Card>
+  <Card title="API Reference" icon="book-open" href="/docs/api">
+    Full endpoint details.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/docs/changelog">
+    Latest updates.
+  </Card>
+</Columns>
+````
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Customize Your Space" icon="settings" href="/docs/customize">
+    Add branding, themes, and integrations.
+  </Card>
+
+  <Card title="Collaborate" icon="users" href="/docs/teams">
+    Invite team members and manage permissions.
+  </Card>
+
+  <Card title="Deploy Custom Domain" icon="globe" href="/docs/domains">
+    Connect your domain for production use.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced: Workflow Diagram" default-open="false">
+  Visualize your documentation process.
+
+  ```mermaid
+  graph TD
+      A[Create Account] --> B[New Space]
+      B --> C[Add Page]
+      C --> D[Edit & Preview]
+      D --> E[Publish]
+  ```
+</Expandable>
+
+Your documentation space is now live. Start adding pages and components to build comprehensive guides. For more, explore the sidebar navigation.

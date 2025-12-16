@@ -1,0 +1,172 @@
+---
+title: Frequently Asked Questions
+description: Answers to the most common questions about using Cepat Web for documentation management.
+---
+
+## Overview
+
+Cepat Web provides a powerful platform for managing your project documentation. You can organize pages, embed media, and collaborate efficiently. Below, find detailed answers to common questions using expandable sections for quick navigation.
+
+<Callout kind="info">
+  Not finding your answer? Check the [quickstart guide](/docs/quickstart) or contact support.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Migration Guide" icon="upload" href="#migration">
+    Migrate your existing docs in minutes.
+  </Card>
+  <Card title="Pricing Overview" icon="dollar-sign" href="#pricing">
+    Compare plans to find the right fit.
+  </Card>
+  <Card title="Media Embedding" icon="video" href="#media">
+    Add images, videos, and iframes easily.
+  </Card>
+  <Card title="Free vs Pro" icon="compare" href="#differences">
+    See key feature differences.
+  </Card>
+</Columns>
+
+<ExpandableGroup>
+
+  <Expandable id="migration" title="How do I migrate my existing documentation?">
+
+## Migration Steps
+
+Follow these steps to import your Markdown files or GitHub repo into Cepat Web.
+
+<Steps>
+  <Step title="Prepare Your Files" icon="file-text">
+    Organize your docs in a GitHub repository or local folder. Ensure files use standard Markdown with frontmatter.
+
+    ```bash
+    # Example repo structure
+    docs/
+    ├── quickstart.mdx
+    ├── api.mdx
+    └── faq.mdx
+    ```
+  </Step>
+  <Step title="Connect Repository" icon="git-branch">
+    In your Cepat Web dashboard, navigate to Settings > Import. Paste your GitHub repo URL.
+  </Step>
+  <Step title="Sync and Review" icon="refresh-cw">
+    Trigger a sync. Review imported pages and adjust navigation in the editor.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Save changes and publish. Your docs now live on a custom domain.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use the bulk import tool for repositories larger `{>100}` files.
+</Callout>
+
+  </Expandable>
+
+  <Expandable id="pricing" title="What are the pricing plans?">
+
+## Pricing Overview
+
+Cepat Web offers flexible plans for individuals and teams.
+
+| Plan     | Price      | Pages | Custom Domain | Collaboration | Support    |
+|----------|------------|-------|---------------|---------------|------------|
+| Free     | $0/month  | 50    | No            | Solo          | Community  |
+| Pro      | $19/month | 500   | Yes           | Up to 10 users| Priority   |
+| Enterprise | Custom  | Unlimited | Yes        | Unlimited     | Dedicated  |
+
+<Callout kind="success">
+  Start with Free and upgrade anytime—no data loss.
+</Callout>
+
+  </Expandable>
+
+  <Expandable id="media" title="Can I embed media in pages?">
+
+Yes, embed videos, images, and iframes directly in MDX pages.
+
+## Embedding Examples
+
+<Tabs>
+  <Tab title="Video" icon="video">
+    Embed YouTube or self-hosted videos.
+
+````mdx
+<Video
+  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+  title="Cepat Web Tutorial"
+  width="560"
+  height="315"
+/>
+````
+  </Tab>
+  <Tab title="Iframe" icon="layout">
+    Embed forms or external content.
+
+````mdx
+<Iframe
+  src="https://example.com/embed-form"
+  title="Feedback Form"
+  width="100%"
+  height="500"
+/>
+````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Always include `title` for accessibility and `width`/`height` to prevent layout shifts.
+</Callout>
+
+  </Expandable>
+
+  <Expandable id="differences" title="What are the differences between Free and Pro versions?">
+
+## Free vs Pro Comparison
+
+Pro unlocks advanced features for growing projects.
+
+<Tabs>
+  <Tab title="Free Plan" icon="star">
+    Ideal for personal projects.
+
+    - Up to 50 pages
+    - Basic components (Callout, Cards)
+    - Community support
+    - cepatweb.app subdomain
+
+    ```javascript
+    // Limited to core features
+    <Callout kind="info">Tip</Callout>
+    ```
+  </Tab>
+  <Tab title="Pro Plan" icon="star" default-open="true">
+    Full power for teams.
+
+    - 500+ pages
+    - All components (Steps, Tabs, API fields)
+    - Custom domains & analytics
+    - Priority support
+
+    <CodeGroup tabs="JavaScript,Python">
+```javascript
+// Full API integration
+const apiKey = 'YOUR_API_KEY';
+fetch('/api/docs', { headers: { Authorization: `Bearer ${apiKey}` } });
+```
+```python
+# Rich media and custom CSS
+import requests
+response = requests.get('/api/docs', headers={'Authorization': 'Bearer YOUR_API_KEY'})
+```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+  </Expandable>
+
+</ExpandableGroup>
+
+## Next Steps
+
+Explore [components](/docs/components) for richer docs or start your [free trial](/signup). Cepat Web scales with your needs.

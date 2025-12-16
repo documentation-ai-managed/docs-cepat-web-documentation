@@ -1,0 +1,119 @@
+---
+title: Welcome to Cepat Web Documentation
+description: An overview of Cepat Web's documentation platform, designed to help you organize and manage project documentation efficiently.
+---
+
+## What is Cepat Web?
+
+Cepat Web provides a comprehensive documentation platform that helps you create, organize, and publish project documentation with ease. You build structured knowledge bases, collaborate with teams, and deliver polished docs to users. The platform supports MDX for rich content, version control integration, and customizable themes using your brand color like `#3B82F6`.
+
+## Key Benefits
+
+Cepat Web streamlines your documentation workflow. Discover the main advantages through these feature highlights.
+
+<Columns cols={3}>
+  <Card title="Fast Setup" icon="zap" href="/docs/quickstart">
+    Launch your docs site in minutes with pre-built templates and automatic deployment.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="/docs/collaboration">
+    Enable real-time editing, comments, and version history for seamless teamwork.
+  </Card>
+  <Card title="Customizable Design" icon="palette" href="/docs/customization">
+    Apply your brand with custom themes, logos, and the primary color `#3B82F6`.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start with the free tier to test Cepat Web. Upgrade for unlimited pages and advanced analytics.
+</Callout>
+
+## Common Use Cases
+
+Explore how teams use Cepat Web across different scenarios.
+
+<Tabs>
+  <Tab title="API Documentation" icon="code">
+    Document your REST or GraphQL APIs with interactive examples.
+    
+    ```javascript
+    const response = await fetch('https://api.cepatweb.com/v1/projects', {
+      headers: {
+        'Authorization': `Bearer ${YOUR_API_KEY}`
+      }
+    });
+    const data = await response.json();
+    console.log(data);
+    ```
+  </Tab>
+  <Tab title="Product Guides" icon="book-open">
+    Create step-by-step user manuals with embedded videos and code snippets.
+  </Tab>
+  <Tab title="Developer Portals" icon="terminal">
+    Host SDK references, changelogs, and migration guides in one place.
+  </Tab>
+</Tabs>
+
+## Getting Oriented
+
+Follow these steps to set up your first documentation space.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at cepatweb.com with your email. Verify and access the dashboard.
+  </Step>
+  <Step title="New Project" icon="plus">
+    Click "New Docs Site" and select a template. Name your project, e.g., "MyApp Docs".
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Create pages using MDX. Use components like `<Card>` for rich layouts.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Connect your domain or use the subdomain. Deploy with one click.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Sign Up] --> B[New Project]
+    B --> C[Add Pages]
+    C --> D[Customize Theme]
+    D --> E[Publish Live]
+```
+
+## Brand Guidelines and Customization
+
+Tailor Cepat Web to match your identity.
+
+<ExpandableGroup>
+  <Expandable title="Primary Colors" default-open="true">
+    Use `#3B82F6` as your main accent. Pair with neutrals for readability.
+    
+    | Element       | Color Value   | Usage                  |
+    |---------------|---------------|------------------------|
+    | Primary       | `#3B82F6`    | Buttons, links         |
+    | Secondary     | `#1E40AF`    | Hover states           |
+    | Background    | `#FFFFFF`    | Main content areas     |
+  </Expandable>
+  <Expandable title="Logo and Typography">
+    Upload your logo via dashboard settings. Choose fonts like Inter for body text.
+  </Expandable>
+</ExpandableGroup>
+
+<CodeGroup tabs="CSS,JSON">
+```css
+:root {
+  --primary-color: #3B82F6;
+  --secondary-color: #1E40AF;
+}
+```
+```json
+{
+  "theme": {
+    "primaryColor": "#3B82F6",
+    "logoUrl": "https://yourdomain.com/logo.png"
+  }
+}
+```
+</CodeGroup>
+
+You now have everything to build effective documentation. Explore the sidebar for detailed guides.
